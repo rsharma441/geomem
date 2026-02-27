@@ -6,7 +6,7 @@ import torch
 import torch.nn as nn
 
 from geomem.data.graphs import (
-    PathStarGraph,
+    Graph,
     compute_laplacian_eigenvectors,
     compute_laplacian_matrix,
 )
@@ -33,7 +33,7 @@ class LaplacianAlignmentLoss(nn.Module):
 
     def __init__(
         self,
-        graph: PathStarGraph,
+        graph: Graph,
         k: int,
         weight: float = 1.0,
     ) -> None:

@@ -8,10 +8,10 @@ from typing import Tuple
 import torch
 from torch import Tensor
 
-from geomem.data.graphs import PathStarGraph
+from geomem.data.graphs import Graph, PathStarGraph
 
 
-def build_edge_dataset(graph: PathStarGraph) -> dict[str, Tensor]:
+def build_edge_dataset(graph: Graph) -> dict[str, Tensor]:
     """Build a dataset of directed edge pairs ``(src, dst)``.
 
     Both directions of each undirected edge are included.

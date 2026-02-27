@@ -5,7 +5,7 @@ from __future__ import annotations
 import torch
 
 from geomem.data.graphs import (
-    PathStarGraph,
+    Graph,
     compute_laplacian_eigenvectors,
     compute_laplacian_matrix,
 )
@@ -17,7 +17,7 @@ from geomem.models.base import BaseModel
 
 def run_layerwise_residual_diagnostics(
     model: BaseModel,
-    graph: PathStarGraph,
+    graph: Graph,
     k: int,
 ) -> dict[int, dict]:
     """Run layer-wise geometry diagnostics on the model's residual stream.
@@ -32,7 +32,7 @@ def run_layerwise_residual_diagnostics(
 
     Args:
         model: A trained :class:`~geomem.models.base.BaseModel`.
-        graph: The :class:`~geomem.data.graphs.PathStarGraph` the model was
+        graph: The :class:`~geomem.data.graphs.Graph` the model was
                trained on.
         k: Number of Laplacian eigenvectors to use.
 
